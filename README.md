@@ -7,7 +7,8 @@ Adapter решает четыре задачи:
 1. строит fail-closed manifest из 635 известных class tokens и синхронно переименовывает их в CSS и runtime-модулях HeroUI;
 2. изолирует selectors, keyframes и Tailwind custom properties product namespace;
 3. стабилизирует `rem` от 16px baseline, удаляет несовместимые cascade layers и document-level View Transition rules;
-4. управляет main/overlay appearance, light/dark и cleanup без записи в `html`, `AMOCRM` или `APP`.
+4. автоматически определяет импортированные HeroUI-компоненты, строит их dependency closure и удаляет CSS остальных компонентов;
+5. управляет main/overlay appearance, light/dark и cleanup без записи в `html`, `AMOCRM` или `APP`.
 
 ## Поддерживаемый профиль
 
@@ -16,7 +17,7 @@ Adapter решает четыре задачи:
 - React Aria portal seam: `react-aria/PortalProvider@3.51.0`;
 - профили: `heroui` и `salesoftech`;
 - исторически подтверждённая платформа HeroUI-профиля: amoCRM, location `settings`, ZIP `2026.8.138`, 13.08.2026;
-- reusable adapter `0.1.0` включён в локально проверенный кандидат `2026.8.139`; до его повторной загрузки этот слой нельзя объявлять live-подтверждённым;
+- reusable adapter `0.2.0` прошёл package tests и полный локальный compatibility-каталог `2026.8.139`; до повторной загрузки в CRM этот слой нельзя объявлять live-подтверждённым;
 - Kommo требует отдельного документированного theme source и live smoke.
 
 Manifest фиксирует 595 source CSS classes, 585 классов compiled CSS, 593 runtime tokens из `*.styles.js`, 11 экспортируемых utility tokens и 8 статических React runtime tokens; их union содержит 635 значений. Upstream fingerprint: `E164B102DD3CECCC92CA0A4957C1B94A03E67F561304B6B1DB14FC74B91C173B`. При обновлении HeroUI сборка остановится до повторного аудита manifest, compatibility fixes и реальной CRM.
@@ -34,6 +35,8 @@ const adapterPackageRoot = path.dirname(
 const crmUi = createHeroUiCrmBuild({
   namespace: 'salesoftech-product-slug',
   projectRoot: __dirname,
+  // По умолчанию adapter сканирует projectRoot/src и включает CSS только
+  // статически импортированных HeroUI-компонентов и их зависимостей.
 });
 
 module.exports = {
@@ -78,6 +81,37 @@ module.exports = {
 };
 ```
 
+## Выбор component CSS
+
+Нормальный продуктовый режим — автоматический. Adapter сканирует `projectRoot/src`, распознаёт статические named imports из `@heroui/react` и component subpath imports, затем добавляет транзитивные React/CSS-зависимости. Базовые стили, theme variables и необходимые utilities сохраняются; selectors остальных компонентов удаляются до namespace-преобразований. Сгенерированный промежуточный CSS находится в `node_modules/.cache/heroui-crm-adapter` и не попадает в `widget.zip`.
+
+```js
+const crmUi = createHeroUiCrmBuild({
+  namespace: 'salesoftech-product-slug',
+  projectRoot: __dirname,
+  components: 'auto', // значение по умолчанию
+  sourceRoots: ['src'],
+});
+```
+
+Используйте только статические именованные импорты:
+
+```ts
+import { Button, Input, Select } from '@heroui/react';
+```
+
+Namespace import, default import, `require('@heroui/react')` и dynamic import в auto-режиме останавливают сборку, потому что точный CSS-набор нельзя доказать. Если такой импорт неизбежен, укажите исчерпывающий список вручную; adapter всё равно проверит все обнаружимые named imports и остановится, если список их не покрывает:
+
+```js
+const crmUi = createHeroUiCrmBuild({
+  namespace: 'salesoftech-product-slug',
+  projectRoot: __dirname,
+  components: ['button', 'input', 'select'],
+});
+```
+
+`components: 'all'` разрешён только для compatibility-каталога и диагностического fixture. В обычном виджете это release error: он возвращает весь HeroUI CSS и скрывает случайные зависимости.
+
 После успешного webpack build отдельный release-verifier читает уже выпущенный физический файл:
 
 ```js
@@ -88,6 +122,7 @@ const { createHeroUiCrmBuild } = require('@salesoftech/heroui-crm-adapter/build'
 const crmUi = createHeroUiCrmBuild({
   namespace: 'salesoftech-product-slug',
   projectRoot: __dirname,
+  components: 'auto',
 });
 const version = require('./package.json').version;
 const finalCss = fs.readFileSync(
@@ -110,7 +145,7 @@ import '@salesoftech/heroui-crm-adapter/styles.css';
 import '@salesoftech/heroui-crm-adapter/salesoftech-theme.css';
 ```
 
-Export `vendor.css` — только стабильная точка импорта; `resolveAlias` подменяет её на закреплённый `heroui.min.css`, который обязательно проходит отдельный vendor pipeline. `verifyCss()` вызывается release verifier для физического `style-v<manifest-version>.css` и проверяет итоговый CSS. Отсутствие bare HeroUI classes в runtime DOM отдельно проверяет production browser smoke.
+Export `vendor.css` — только стабильная точка импорта. В auto/explicit-режиме `resolveAlias` направляет её на детерминированный component subset, полученный из закреплённого `heroui.min.css`; в режиме `all` — на полный файл. Любой вариант обязательно проходит отдельный vendor pipeline. `verifyCss()` вызывается release verifier для физического `style-v<manifest-version>.css` и проверяет именно выбранный class inventory. Отсутствие bare HeroUI classes в runtime DOM отдельно проверяет production browser smoke.
 
 ## Runtime
 
@@ -145,7 +180,7 @@ React root остаётся собственностью виджета: adapter
 
 Канонический публичный исходник adapter-а: [`SalesOfTech/heroui-crm-adapter`](https://github.com/SalesOfTech/heroui-crm-adapter). Публичная видимость не меняет текущий статус `UNLICENSED` и сама по себе не выдаёт права на переиспользование.
 
-Пока npm-пакет недоступен, продуктовый repo берёт полный tree тега `v0.1.0`, хранит его в `packages/heroui-crm-adapter` и подключает как `file:./packages/heroui-crm-adapter`. В копию входят `build`, `runtime`, `styles`, `tests`, `third-party`, README/notices и оба package-файла; `node_modules` и tarball не входят. Нельзя копировать только CSS или loader, зависеть от floating `main` или указывать прямую GitHub dependency в product `package.json`.
+Пока npm-пакет недоступен, продуктовый repo берёт полный tree тега `v0.2.0`, хранит его в `packages/heroui-crm-adapter` и подключает как `file:./packages/heroui-crm-adapter`. В копию входят `build`, `runtime`, `styles`, `tests`, `third-party`, README/notices и оба package-файла; `node_modules` и tarball не входят. Нельзя копировать только CSS или loader, зависеть от floating `main` или указывать прямую GitHub dependency в product `package.json`.
 
 Продукт фиксирует repository, tag, commit SHA, package version и upstream fingerprint в `docs/dependencies/heroui-crm-adapter.json`. После появления npm-пакета допустима exact registry dependency с lockfile integrity; диапазоны `^` и `~` запрещены. Переход на registry не меняет imports, build API или runtime lifecycle.
 

@@ -1,6 +1,6 @@
 {
   "name": "@salesoftech/heroui-crm-adapter",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": false,
   "description": "Build/runtime adapter HeroUI v3 для изолированных amoCRM/Kommo-виджетов.",
   "license": "UNLICENSED",
@@ -50,7 +50,8 @@
     "postcss": "8.5.26",
     "postcss-prefix-selector": "2.1.1",
     "postcss-selector-parser": "7.1.5",
-    "postcss-value-parser": "4.2.0"
+    "postcss-value-parser": "4.2.0",
+    "typescript": "5.9.3"
   },
   "peerDependencies": {
     "@heroui/react": "3.2.4",

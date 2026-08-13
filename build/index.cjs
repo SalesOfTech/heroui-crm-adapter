@@ -4,7 +4,16 @@ const postcss = require('postcss');
 const prefixSelector = require('postcss-prefix-selector');
 const selectorParser = require('postcss-selector-parser');
 const valueParser = require('postcss-value-parser');
-const { createClassManifest, validateNamespace } = require('./manifest.cjs');
+const {
+  collectEmittedCssClasses,
+  createClassManifest,
+  validateNamespace,
+} = require('./manifest.cjs');
+const {
+  createComponentPrunePlugin,
+  resolveComponentSelection,
+  writeSelectedVendorCss,
+} = require('./components.cjs');
 
 const PLACEHOLDER_NAMESPACE = 'salesoftech-heroui-adapter-placeholder';
 
@@ -335,9 +344,33 @@ function verifyCss(css, manifest) {
   };
 }
 
-function createHeroUiCrmBuild({ namespace, projectRoot }) {
+function createHeroUiCrmBuild({
+  namespace,
+  projectRoot,
+  components = 'auto',
+  sourceRoots,
+}) {
   validateNamespace(namespace);
-  const manifest = createClassManifest({ namespace, projectRoot });
+  const fullManifest = createClassManifest({ namespace, projectRoot });
+  const componentSelection = resolveComponentSelection({
+    manifest: fullManifest,
+    projectRoot,
+    sourceRoots,
+    components,
+  });
+  const vendorCssPath = writeSelectedVendorCss({
+    manifest: fullManifest,
+    projectRoot,
+    selection: componentSelection,
+  });
+  const manifest = Object.freeze({
+    ...fullManifest,
+    emittedCssClasses: Object.freeze(
+      [...collectEmittedCssClasses(vendorCssPath)].sort((left, right) => left.localeCompare(right)),
+    ),
+    fullVendorCssPath: fullManifest.vendorCssPath,
+    vendorCssPath,
+  });
   const loaderPath = path.join(__dirname, 'class-loader.cjs');
   const vendorPostcssPlugins = [
     createUnlayerPlugin(namespace),
@@ -347,13 +380,15 @@ function createHeroUiCrmBuild({ namespace, projectRoot }) {
   ];
   const localPostcssPlugins = [
     createPlaceholderPlugin(namespace),
+    createComponentPrunePlugin(componentSelection),
     createClassNamespacePlugin(manifest),
   ];
 
   return Object.freeze({
     namespace,
     manifest,
-    vendorCssPath: manifest.vendorCssPath,
+    componentSelection,
+    vendorCssPath,
     vendorPostcssPlugins,
     localPostcssPlugins,
     javascriptRule: {
@@ -366,7 +401,7 @@ function createHeroUiCrmBuild({ namespace, projectRoot }) {
       },
     },
     resolveAlias: {
-      '@salesoftech/heroui-crm-adapter/vendor.css$': manifest.vendorCssPath,
+      '@salesoftech/heroui-crm-adapter/vendor.css$': vendorCssPath,
     },
     verifyCss: (css) => verifyCss(css, manifest),
   });

@@ -329,6 +329,7 @@ module.exports = {
   STYLE_UTILITY_EXPORTS,
   STYLE_UTILITY_RUNTIME_CLASSES,
   SUPPORTED,
+  collectEmittedCssClasses,
   createClassManifest,
   validateNamespace,
 };

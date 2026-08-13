@@ -10,8 +10,20 @@ export interface HeroUiCrmManifest {
   readonly reactStaticClasses: readonly string[];
   readonly stylesDist: string;
   readonly reactDist: string;
+  readonly fullVendorCssPath: string;
   readonly vendorCssPath: string;
   readonly fingerprint: string;
+}
+
+export type HeroUiCrmComponentMode = 'auto' | 'all' | readonly string[];
+
+export interface HeroUiCrmComponentSelection {
+  readonly namespace: string;
+  readonly mode: 'auto' | 'explicit' | 'all';
+  readonly directComponents: readonly string[];
+  readonly components: readonly string[];
+  readonly sourceFiles: readonly string[];
+  readonly opaqueImports?: readonly string[];
 }
 
 export interface HeroUiCrmVerificationResult {
@@ -36,6 +48,7 @@ export interface HeroUiCrmJavascriptRule {
 export interface HeroUiCrmBuild {
   readonly namespace: string;
   readonly manifest: HeroUiCrmManifest;
+  readonly componentSelection: HeroUiCrmComponentSelection;
   readonly vendorCssPath: string;
   readonly vendorPostcssPlugins: readonly Plugin[];
   readonly localPostcssPlugins: readonly Plugin[];
@@ -49,6 +62,8 @@ export const PLACEHOLDER_NAMESPACE: 'salesoftech-heroui-adapter-placeholder';
 export function createHeroUiCrmBuild(options: {
   namespace: string;
   projectRoot: string;
+  components?: HeroUiCrmComponentMode;
+  sourceRoots?: readonly string[];
 }): HeroUiCrmBuild;
 
 export function createClassNamespacePlugin(manifest: HeroUiCrmManifest): Plugin;

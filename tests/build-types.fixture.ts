@@ -13,6 +13,7 @@ import {
 const build: HeroUiCrmBuild = createHeroUiCrmBuild({
   namespace: 'salesoftech-types-fixture',
   projectRoot: '.',
+  components: 'all',
 });
 const manifest: HeroUiCrmManifest = build.manifest;
 const vendorPlugin: Plugin | undefined = build.vendorPostcssPlugins[0];
@@ -22,6 +23,7 @@ const runtimeAdapter: CrmUiAdapter = createCrmUiAdapter({
 });
 
 void manifest.styleUtilityRuntimeClasses;
+void build.componentSelection.components;
 void vendorPlugin;
 void verification.requiredCssClassCount;
 void runtimeAdapter.getPortalContainer;

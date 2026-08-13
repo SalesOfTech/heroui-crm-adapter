@@ -11,7 +11,7 @@ const namespace = 'salesoftech-heroui-compat';
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 test('pinned HeroUI manifest has exhaustive stable coverage', () => {
-  const build = createHeroUiCrmBuild({ namespace, projectRoot });
+  const build = createHeroUiCrmBuild({ namespace, projectRoot, components: 'all' });
   assert.equal(build.manifest.cssClasses.length, 595);
   assert.equal(build.manifest.emittedCssClasses.length, 585);
   assert.equal(build.manifest.styleRuntimeClasses.length, 593);
@@ -29,7 +29,7 @@ test('pinned HeroUI manifest has exhaustive stable coverage', () => {
 });
 
 test('vendor CSS is fully scoped, stabilized and class-namespaced', async () => {
-  const build = createHeroUiCrmBuild({ namespace, projectRoot });
+  const build = createHeroUiCrmBuild({ namespace, projectRoot, components: 'all' });
   const source = fs.readFileSync(build.vendorCssPath, 'utf8');
   const result = await postcss(build.vendorPostcssPlugins).process(source, {
     from: build.vendorCssPath,
@@ -48,7 +48,7 @@ test('vendor CSS is fully scoped, stabilized and class-namespaced', async () => 
 });
 
 test('adapter compatibility and Sales of Tech theme join the verified bundle', async () => {
-  const build = createHeroUiCrmBuild({ namespace, projectRoot });
+  const build = createHeroUiCrmBuild({ namespace, projectRoot, components: 'all' });
   const vendor = await postcss(build.vendorPostcssPlugins).process(
     fs.readFileSync(build.vendorCssPath, 'utf8'),
     { from: build.vendorCssPath },
@@ -129,7 +129,7 @@ test('runtime loader rewrites only pinned class tokens', () => {
     context(utilityResource),
     fs.readFileSync(utilityResource, 'utf8'),
   );
-  const build = createHeroUiCrmBuild({ namespace, projectRoot });
+  const build = createHeroUiCrmBuild({ namespace, projectRoot, components: 'all' });
   for (const token of build.manifest.styleUtilityRuntimeClasses) {
     assert.match(utilityOutput, new RegExp(escapeRegExp(build.manifest.classMap[token])));
     assert.doesNotMatch(
@@ -154,5 +154,69 @@ test('namespace validation fails closed', () => {
   assert.throws(
     () => createHeroUiCrmBuild({ namespace: 'sot-widget', projectRoot }),
     /salesoftech-<product-slug>/,
+  );
+});
+
+test('auto mode detects named imports and emits a component CSS subset', async () => {
+  const sourceRoot = path.resolve(__dirname, 'fixtures/auto');
+  const build = createHeroUiCrmBuild({ namespace, projectRoot, sourceRoots: [sourceRoot] });
+  assert.equal(build.componentSelection.mode, 'auto');
+  assert.deepEqual(build.componentSelection.directComponents, ['button', 'select']);
+  assert.ok(build.componentSelection.components.includes('button'));
+  assert.ok(build.componentSelection.components.includes('select'));
+  assert.ok(!build.componentSelection.components.includes('calendar'));
+  assert.ok(fs.statSync(build.vendorCssPath).size < fs.statSync(build.manifest.fullVendorCssPath).size);
+
+  const source = fs.readFileSync(build.vendorCssPath, 'utf8');
+  const result = await postcss(build.vendorPostcssPlugins).process(source, {
+    from: build.vendorCssPath,
+  });
+  const verification = build.verifyCss(result.css);
+  assert.ok(verification.requiredCssClassCount < 585);
+  assert.match(result.css, new RegExp(`${namespace}__heroui-button`));
+  assert.match(result.css, new RegExp(`${namespace}__heroui-select`));
+  assert.doesNotMatch(result.css, new RegExp(`${namespace}__heroui-calendar(?:[_{:.]|\\b)`));
+
+  const themePath = path.resolve(__dirname, '../styles/salesoftech-theme.css');
+  const theme = await postcss(build.localPostcssPlugins).process(
+    fs.readFileSync(themePath, 'utf8'),
+    { from: themePath },
+  );
+  assert.match(theme.css, new RegExp(`${namespace}__heroui-select__trigger`));
+  assert.doesNotMatch(theme.css, new RegExp(`${namespace}__heroui-input-group(?:[_{:.]|\\b)`));
+});
+
+test('explicit mode verifies ordinary source imports and permits opaque imports', () => {
+  const sourceRoot = path.resolve(__dirname, 'fixtures/opaque');
+  const build = createHeroUiCrmBuild({
+    namespace,
+    projectRoot,
+    sourceRoots: [sourceRoot],
+    components: ['button'],
+  });
+  assert.equal(build.componentSelection.mode, 'explicit');
+  assert.deepEqual(build.componentSelection.directComponents, ['button']);
+  assert.equal(build.componentSelection.opaqueImports.length, 1);
+});
+
+test('auto mode fails closed for namespace imports', () => {
+  const sourceRoot = path.resolve(__dirname, 'fixtures/opaque');
+  assert.throws(
+    () => createHeroUiCrmBuild({ namespace, projectRoot, sourceRoots: [sourceRoot] }),
+    /cannot resolve opaque imports/,
+  );
+});
+
+test('explicit mode fails when its list misses a statically imported component', () => {
+  const sourceRoot = path.resolve(__dirname, 'fixtures/auto');
+  assert.throws(
+    () =>
+      createHeroUiCrmBuild({
+        namespace,
+        projectRoot,
+        sourceRoots: [sourceRoot],
+        components: ['button'],
+      }),
+    /does not cover source imports: select/,
   );
 });

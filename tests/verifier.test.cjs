@@ -7,7 +7,7 @@ const { createHeroUiCrmBuild } = require('../build/index.cjs');
 
 const namespace = 'salesoftech-heroui-compat';
 const projectRoot = path.resolve(__dirname, '..');
-const build = createHeroUiCrmBuild({ namespace, projectRoot });
+const build = createHeroUiCrmBuild({ namespace, projectRoot, components: 'all' });
 const rootClass = `${namespace}__heroui-root`;
 
 const vendorCssPromise = postcss(build.vendorPostcssPlugins)
