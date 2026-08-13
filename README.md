@@ -143,8 +143,10 @@ React root остаётся собственностью виджета: adapter
 
 ## Доставка в продуктовые репозитории
 
+Канонический публичный исходник adapter-а: [`SalesOfTech/heroui-crm-adapter`](https://github.com/SalesOfTech/heroui-crm-adapter). Публичная видимость не меняет текущий статус `UNLICENSED` и сама по себе не выдаёт права на переиспользование.
+
 До появления private registry продуктовый private repo хранит целую закреплённую копию package, например `packages/heroui-crm-adapter`, и подключает её как `file:./packages/heroui-crm-adapter`. Нельзя вручную копировать только CSS или loader: build/runtime/styles/tests/notices образуют один versioned contract. После появления private registry допустима exact dependency с lockfile integrity; диапазоны `^` и `~` запрещены.
 
 Metadata npm для HeroUI указывает MIT, а фактически поставляемый upstream LICENSE содержит Apache-2.0. Эта неоднозначность записана в `THIRD_PARTY_NOTICES.md` и требует dependency/license review до публичного продуктового релиза.
 
-Полный нормативный контракт: [`docs/24-heroui-crm-adapter.md`](../../docs/24-heroui-crm-adapter.md).
+Полный нормативный контракт для продуктовых виджетов Sales of Tech хранится в основной базе знаний в `docs/24-heroui-crm-adapter.md`; этот README остаётся самостоятельной инструкцией по build/runtime package.
