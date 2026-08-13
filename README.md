@@ -145,7 +145,9 @@ React root остаётся собственностью виджета: adapter
 
 Канонический публичный исходник adapter-а: [`SalesOfTech/heroui-crm-adapter`](https://github.com/SalesOfTech/heroui-crm-adapter). Публичная видимость не меняет текущий статус `UNLICENSED` и сама по себе не выдаёт права на переиспользование.
 
-До появления private registry продуктовый private repo хранит целую закреплённую копию package, например `packages/heroui-crm-adapter`, и подключает её как `file:./packages/heroui-crm-adapter`. Нельзя вручную копировать только CSS или loader: build/runtime/styles/tests/notices образуют один versioned contract. После появления private registry допустима exact dependency с lockfile integrity; диапазоны `^` и `~` запрещены.
+Пока npm-пакет недоступен, продуктовый repo берёт полный tree тега `v0.1.0`, хранит его в `packages/heroui-crm-adapter` и подключает как `file:./packages/heroui-crm-adapter`. В копию входят `build`, `runtime`, `styles`, `tests`, `third-party`, README/notices и оба package-файла; `node_modules` и tarball не входят. Нельзя копировать только CSS или loader, зависеть от floating `main` или указывать прямую GitHub dependency в product `package.json`.
+
+Продукт фиксирует repository, tag, commit SHA, package version и upstream fingerprint в `docs/dependencies/heroui-crm-adapter.json`. После появления npm-пакета допустима exact registry dependency с lockfile integrity; диапазоны `^` и `~` запрещены. Переход на registry не меняет imports, build API или runtime lifecycle.
 
 Metadata npm для HeroUI указывает MIT, а фактически поставляемый upstream LICENSE содержит Apache-2.0. Эта неоднозначность записана в `THIRD_PARTY_NOTICES.md` и требует dependency/license review до публичного продуктового релиза.
 
