@@ -1,6 +1,6 @@
 {
   "name": "@salesoftech/heroui-crm-adapter",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": false,
   "description": "Build/runtime adapter HeroUI v3 для изолированных amoCRM/Kommo-виджетов.",
   "license": "UNLICENSED",

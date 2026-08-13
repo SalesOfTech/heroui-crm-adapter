@@ -17,7 +17,7 @@ Adapter решает четыре задачи:
 - React Aria portal seam: `react-aria/PortalProvider@3.51.0`;
 - профили: `heroui` и `salesoftech`;
 - исторически подтверждённая платформа HeroUI-профиля: amoCRM, location `settings`, ZIP `2026.8.138`, 13.08.2026;
-- reusable adapter `0.2.0` прошёл package tests и полный локальный compatibility-каталог `2026.8.139`; до повторной загрузки в CRM этот слой нельзя объявлять live-подтверждённым;
+- reusable adapter `0.2.1` прошёл package tests и полный локальный compatibility-каталог `2026.8.139`; до повторной загрузки в CRM этот слой нельзя объявлять live-подтверждённым;
 - Kommo требует отдельного документированного theme source и live smoke.
 
 Manifest фиксирует 595 source CSS classes, 585 классов compiled CSS, 593 runtime tokens из `*.styles.js`, 11 экспортируемых utility tokens и 8 статических React runtime tokens; их union содержит 635 значений. Upstream fingerprint: `E164B102DD3CECCC92CA0A4957C1B94A03E67F561304B6B1DB14FC74B91C173B`. При обновлении HeroUI сборка остановится до повторного аудита manifest, compatibility fixes и реальной CRM.
@@ -180,7 +180,7 @@ React root остаётся собственностью виджета: adapter
 
 Канонический публичный исходник adapter-а: [`SalesOfTech/heroui-crm-adapter`](https://github.com/SalesOfTech/heroui-crm-adapter). Публичная видимость не меняет текущий статус `UNLICENSED` и сама по себе не выдаёт права на переиспользование.
 
-Пока npm-пакет недоступен, продуктовый repo берёт полный tree тега `v0.2.0`, хранит его в `packages/heroui-crm-adapter` и подключает как `file:./packages/heroui-crm-adapter`. В копию входят `build`, `runtime`, `styles`, `tests`, `third-party`, README/notices и оба package-файла; `node_modules` и tarball не входят. Нельзя копировать только CSS или loader, зависеть от floating `main` или указывать прямую GitHub dependency в product `package.json`.
+Пока npm-пакет недоступен, продуктовый repo берёт полный tree тега `v0.2.1`, хранит его в `packages/heroui-crm-adapter` и подключает как `file:./packages/heroui-crm-adapter`. В копию входят `build`, `runtime`, `styles`, `tests`, `third-party`, README/notices и оба package-файла; `node_modules` и tarball не входят. Нельзя копировать только CSS или loader, зависеть от floating `main` или указывать прямую GitHub dependency в product `package.json`.
 
 Продукт фиксирует repository, tag, commit SHA, package version и upstream fingerprint в `docs/dependencies/heroui-crm-adapter.json`. После появления npm-пакета допустима exact registry dependency с lockfile integrity; диапазоны `^` и `~` запрещены. Переход на registry не меняет imports, build API или runtime lifecycle.
 
