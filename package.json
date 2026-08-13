@@ -1,0 +1,74 @@
+{
+  "name": "@salesoftech/heroui-crm-adapter",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Build/runtime adapter HeroUI v3 для изолированных amoCRM/Kommo-виджетов.",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SalesOfTech/heroui-crm-adapter.git"
+  },
+  "homepage": "https://github.com/SalesOfTech/heroui-crm-adapter#readme",
+  "bugs": {
+    "url": "https://github.com/SalesOfTech/heroui-crm-adapter/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "type": "commonjs",
+  "exports": {
+    ".": {
+      "types": "./runtime/index.d.ts",
+      "default": "./runtime/index.js"
+    },
+    "./build": {
+      "types": "./build/index.d.ts",
+      "default": "./build/index.cjs"
+    },
+    "./package.json": "./package.json",
+    "./styles.css": "./styles/compat.css",
+    "./salesoftech-theme.css": "./styles/salesoftech-theme.css",
+    "./vendor.css": "./styles/vendor-placeholder.css"
+  },
+  "files": [
+    "build",
+    "runtime",
+    "styles",
+    "tests",
+    "third-party",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "test": "node --test ./tests/*.test.cjs && npm run test:types",
+    "test:types": "tsc --noEmit -p ./tests/tsconfig.json"
+  },
+  "dependencies": {
+    "acorn": "8.18.0",
+    "acorn-walk": "8.3.5",
+    "postcss": "8.5.26",
+    "postcss-prefix-selector": "2.1.1",
+    "postcss-selector-parser": "7.1.5",
+    "postcss-value-parser": "4.2.0"
+  },
+  "peerDependencies": {
+    "@heroui/react": "3.2.4",
+    "@heroui/styles": "3.2.4",
+    "react": "19.2.8",
+    "react-aria": "3.51.0",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@heroui/react": "3.2.4",
+    "@heroui/styles": "3.2.4",
+    "@types/react": "19.2.14",
+    "react": "19.2.8",
+    "react-aria": "3.51.0",
+    "react-dom": "19.2.8",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,360 @@
+/*
+ * Независимый visual profile HeroUI в духе CRM.
+ * Палитра не читает внутренние переменные CRM: это позволяет одинаково
+ * воспроизводить тему в main-root и в отдельном portal-root виджета.
+ */
+.salesoftech-heroui-adapter-placeholder__heroui-root[data-salesoftech-heroui-adapter-placeholder-profile='salesoftech'] {
+  --salesoftech-heroui-adapter-placeholder-font-family: "PT Sans", Arial, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --salesoftech-heroui-adapter-placeholder-font-size-body: 14px;
+  --salesoftech-heroui-adapter-placeholder-font-size-label: 13px;
+  --salesoftech-heroui-adapter-placeholder-font-size-caption: 12px;
+  --salesoftech-heroui-adapter-placeholder-line-height-body: 20px;
+  --salesoftech-heroui-adapter-placeholder-spacing: 4px;
+  --salesoftech-heroui-adapter-placeholder-radius-control: 4px;
+  --salesoftech-heroui-adapter-placeholder-radius-surface: 6px;
+  --salesoftech-heroui-adapter-placeholder-border-width: 1px;
+  --salesoftech-heroui-adapter-placeholder-ring-offset-width: 1px;
+  --salesoftech-heroui-adapter-placeholder-disabled-opacity: 0.52;
+  --salesoftech-heroui-adapter-placeholder-control-height-sm: 32px;
+  --salesoftech-heroui-adapter-placeholder-control-height-md: 36px;
+  --salesoftech-heroui-adapter-placeholder-control-height-lg: 40px;
+
+  /* Публичные semantic tokens HeroUI получают значения только внутри widget root. */
+  --font-sans: var(--salesoftech-heroui-adapter-placeholder-font-family);
+  --default-font-family: var(--salesoftech-heroui-adapter-placeholder-font-family);
+  --spacing: var(--salesoftech-heroui-adapter-placeholder-spacing);
+  --border-width: var(--salesoftech-heroui-adapter-placeholder-border-width);
+  --field-border-width: var(--salesoftech-heroui-adapter-placeholder-border-width);
+  --ring-offset-width: var(--salesoftech-heroui-adapter-placeholder-ring-offset-width);
+  --disabled-opacity: var(--salesoftech-heroui-adapter-placeholder-disabled-opacity);
+  --radius: var(--salesoftech-heroui-adapter-placeholder-radius-control);
+  --field-radius: var(--salesoftech-heroui-adapter-placeholder-radius-control);
+
+  --background: var(--salesoftech-heroui-adapter-placeholder-canvas);
+  --foreground: var(--salesoftech-heroui-adapter-placeholder-text);
+  --background-secondary: var(--salesoftech-heroui-adapter-placeholder-canvas-secondary);
+  --background-tertiary: var(--salesoftech-heroui-adapter-placeholder-canvas-tertiary);
+  --background-inverse: var(--salesoftech-heroui-adapter-placeholder-text-inverse-background);
+
+  --surface: var(--salesoftech-heroui-adapter-placeholder-surface);
+  --surface-foreground: var(--salesoftech-heroui-adapter-placeholder-text);
+  --surface-hover: var(--salesoftech-heroui-adapter-placeholder-surface-hover);
+  --surface-secondary: var(--salesoftech-heroui-adapter-placeholder-surface-secondary);
+  --surface-secondary-foreground: var(--salesoftech-heroui-adapter-placeholder-text);
+  --surface-tertiary: var(--salesoftech-heroui-adapter-placeholder-surface-tertiary);
+  --surface-tertiary-foreground: var(--salesoftech-heroui-adapter-placeholder-text);
+  --overlay: var(--salesoftech-heroui-adapter-placeholder-overlay);
+  --overlay-foreground: var(--salesoftech-heroui-adapter-placeholder-text);
+
+  --muted: var(--salesoftech-heroui-adapter-placeholder-muted);
+  --default: var(--salesoftech-heroui-adapter-placeholder-neutral);
+  --default-foreground: var(--salesoftech-heroui-adapter-placeholder-text);
+  --default-hover: var(--salesoftech-heroui-adapter-placeholder-neutral-hover);
+  --default-soft: var(--salesoftech-heroui-adapter-placeholder-neutral-soft);
+  --default-soft-foreground: var(--salesoftech-heroui-adapter-placeholder-text);
+  --default-soft-hover: var(--salesoftech-heroui-adapter-placeholder-neutral-soft-hover);
+
+  --accent: var(--salesoftech-heroui-adapter-placeholder-accent);
+  --accent-foreground: var(--salesoftech-heroui-adapter-placeholder-accent-foreground);
+  --accent-hover: var(--salesoftech-heroui-adapter-placeholder-accent-hover);
+  --accent-soft: var(--salesoftech-heroui-adapter-placeholder-accent-soft);
+  --accent-soft-foreground: var(--salesoftech-heroui-adapter-placeholder-accent-soft-foreground);
+  --accent-soft-hover: var(--salesoftech-heroui-adapter-placeholder-accent-soft-hover);
+
+  --field-background: var(--salesoftech-heroui-adapter-placeholder-field);
+  --field-foreground: var(--salesoftech-heroui-adapter-placeholder-text);
+  --field-placeholder: var(--salesoftech-heroui-adapter-placeholder-text-disabled);
+  --field-border: var(--salesoftech-heroui-adapter-placeholder-border);
+  --field-hover: var(--salesoftech-heroui-adapter-placeholder-field-hover);
+  --field-focus: var(--salesoftech-heroui-adapter-placeholder-field-focus);
+  --field-border-hover: var(--salesoftech-heroui-adapter-placeholder-border-hover);
+  --field-border-focus: var(--salesoftech-heroui-adapter-placeholder-focus);
+
+  --success: var(--salesoftech-heroui-adapter-placeholder-success);
+  --success-foreground: var(--salesoftech-heroui-adapter-placeholder-success-foreground);
+  --success-hover: var(--salesoftech-heroui-adapter-placeholder-success-hover);
+  --success-soft: var(--salesoftech-heroui-adapter-placeholder-success-soft);
+  --success-soft-foreground: var(--salesoftech-heroui-adapter-placeholder-success-soft-foreground);
+  --success-soft-hover: var(--salesoftech-heroui-adapter-placeholder-success-soft-hover);
+
+  --warning: var(--salesoftech-heroui-adapter-placeholder-warning);
+  --warning-foreground: var(--salesoftech-heroui-adapter-placeholder-warning-foreground);
+  --warning-hover: var(--salesoftech-heroui-adapter-placeholder-warning-hover);
+  --warning-soft: var(--salesoftech-heroui-adapter-placeholder-warning-soft);
+  --warning-soft-foreground: var(--salesoftech-heroui-adapter-placeholder-warning-soft-foreground);
+  --warning-soft-hover: var(--salesoftech-heroui-adapter-placeholder-warning-soft-hover);
+
+  --danger: var(--salesoftech-heroui-adapter-placeholder-error);
+  --danger-foreground: var(--salesoftech-heroui-adapter-placeholder-danger-foreground);
+  --danger-hover: var(--salesoftech-heroui-adapter-placeholder-danger-hover);
+  --danger-soft: var(--salesoftech-heroui-adapter-placeholder-danger-soft);
+  --danger-soft-foreground: var(--salesoftech-heroui-adapter-placeholder-danger-soft-foreground);
+  --danger-soft-hover: var(--salesoftech-heroui-adapter-placeholder-danger-soft-hover);
+
+  --segment: var(--salesoftech-heroui-adapter-placeholder-segment);
+  --segment-foreground: var(--salesoftech-heroui-adapter-placeholder-text);
+  --border: var(--salesoftech-heroui-adapter-placeholder-border);
+  --border-secondary: var(--salesoftech-heroui-adapter-placeholder-border-secondary);
+  --border-tertiary: var(--salesoftech-heroui-adapter-placeholder-border-tertiary);
+  --separator: var(--salesoftech-heroui-adapter-placeholder-separator);
+  --separator-secondary: var(--salesoftech-heroui-adapter-placeholder-separator-secondary);
+  --separator-tertiary: var(--salesoftech-heroui-adapter-placeholder-separator-tertiary);
+  --focus: var(--salesoftech-heroui-adapter-placeholder-focus);
+  --link: var(--salesoftech-heroui-adapter-placeholder-link);
+  --backdrop: var(--salesoftech-heroui-adapter-placeholder-backdrop);
+
+  --field-shadow: var(--salesoftech-heroui-adapter-placeholder-field-shadow);
+  --surface-shadow: var(--salesoftech-heroui-adapter-placeholder-surface-shadow);
+  --overlay-shadow: var(--salesoftech-heroui-adapter-placeholder-overlay-shadow);
+  --scrollbar: var(--salesoftech-heroui-adapter-placeholder-scrollbar-thumb);
+  --scrollbar-thumb: var(--salesoftech-heroui-adapter-placeholder-scrollbar-thumb);
+  --scrollbar-track: transparent;
+  --scrollbar-color: var(--salesoftech-heroui-adapter-placeholder-scrollbar-thumb) transparent;
+
+  color: var(--salesoftech-heroui-adapter-placeholder-text);
+  font-family: var(--salesoftech-heroui-adapter-placeholder-font-family);
+  font-size: var(--salesoftech-heroui-adapter-placeholder-font-size-body);
+  line-height: var(--salesoftech-heroui-adapter-placeholder-line-height-body);
+}
+
+.salesoftech-heroui-adapter-placeholder__heroui-root[data-salesoftech-heroui-adapter-placeholder-profile='salesoftech'][data-theme='light'] {
+  color-scheme: light;
+  --salesoftech-heroui-adapter-placeholder-canvas: #f5f7f9;
+  --salesoftech-heroui-adapter-placeholder-canvas-secondary: #f0f3f5;
+  --salesoftech-heroui-adapter-placeholder-canvas-tertiary: #e9edf0;
+  --salesoftech-heroui-adapter-placeholder-surface: #ffffff;
+  --salesoftech-heroui-adapter-placeholder-surface-hover: #f7f9fa;
+  --salesoftech-heroui-adapter-placeholder-surface-secondary: #f2f4f6;
+  --salesoftech-heroui-adapter-placeholder-surface-tertiary: #e9edf0;
+  --salesoftech-heroui-adapter-placeholder-overlay: #ffffff;
+  --salesoftech-heroui-adapter-placeholder-field: #ffffff;
+  --salesoftech-heroui-adapter-placeholder-field-hover: #fbfcfd;
+  --salesoftech-heroui-adapter-placeholder-field-focus: #ffffff;
+
+  --salesoftech-heroui-adapter-placeholder-text: #363b44;
+  --salesoftech-heroui-adapter-placeholder-muted: #6b7279;
+  --salesoftech-heroui-adapter-placeholder-text-disabled: #9aa1a8;
+  --salesoftech-heroui-adapter-placeholder-text-inverse-background: #24303b;
+  --salesoftech-heroui-adapter-placeholder-link: #2f73c9;
+
+  --salesoftech-heroui-adapter-placeholder-border: #d6dade;
+  --salesoftech-heroui-adapter-placeholder-border-hover: #b9c0c6;
+  --salesoftech-heroui-adapter-placeholder-border-secondary: #c8cdd2;
+  --salesoftech-heroui-adapter-placeholder-border-tertiary: #aeb5bc;
+  --salesoftech-heroui-adapter-placeholder-separator: #e3e6e9;
+  --salesoftech-heroui-adapter-placeholder-separator-secondary: #d8dde1;
+  --salesoftech-heroui-adapter-placeholder-separator-tertiary: #cbd1d6;
+  --salesoftech-heroui-adapter-placeholder-focus: #4c8bf7;
+
+  --salesoftech-heroui-adapter-placeholder-neutral: #eef1f3;
+  --salesoftech-heroui-adapter-placeholder-neutral-hover: #e3e7ea;
+  --salesoftech-heroui-adapter-placeholder-neutral-soft: #f5f7f8;
+  --salesoftech-heroui-adapter-placeholder-neutral-soft-hover: #eceff1;
+  --salesoftech-heroui-adapter-placeholder-segment: #ffffff;
+
+  --salesoftech-heroui-adapter-placeholder-accent: #4c8bf7;
+  --salesoftech-heroui-adapter-placeholder-accent-foreground: #ffffff;
+  --salesoftech-heroui-adapter-placeholder-accent-hover: #3f7fe3;
+  --salesoftech-heroui-adapter-placeholder-accent-soft: #eaf2ff;
+  --salesoftech-heroui-adapter-placeholder-accent-soft-foreground: #2763b3;
+  --salesoftech-heroui-adapter-placeholder-accent-soft-hover: #dce9ff;
+
+  --salesoftech-heroui-adapter-placeholder-success: #42a071;
+  --salesoftech-heroui-adapter-placeholder-success-foreground: #ffffff;
+  --salesoftech-heroui-adapter-placeholder-success-hover: #368b61;
+  --salesoftech-heroui-adapter-placeholder-success-soft: #e8f5ee;
+  --salesoftech-heroui-adapter-placeholder-success-soft-foreground: #24734d;
+  --salesoftech-heroui-adapter-placeholder-success-soft-hover: #d9eee3;
+
+  --salesoftech-heroui-adapter-placeholder-warning: #d09a2d;
+  --salesoftech-heroui-adapter-placeholder-warning-foreground: #2f2a20;
+  --salesoftech-heroui-adapter-placeholder-warning-hover: #b98525;
+  --salesoftech-heroui-adapter-placeholder-warning-soft: #fff4d9;
+  --salesoftech-heroui-adapter-placeholder-warning-soft-foreground: #805c16;
+  --salesoftech-heroui-adapter-placeholder-warning-soft-hover: #fcebc1;
+
+  --salesoftech-heroui-adapter-placeholder-error: #d95757;
+  --salesoftech-heroui-adapter-placeholder-danger-foreground: #ffffff;
+  --salesoftech-heroui-adapter-placeholder-danger-hover: #c44848;
+  --salesoftech-heroui-adapter-placeholder-danger-soft: #fdeaea;
+  --salesoftech-heroui-adapter-placeholder-danger-soft-foreground: #a33a3a;
+  --salesoftech-heroui-adapter-placeholder-danger-soft-hover: #fadcdc;
+
+  --salesoftech-heroui-adapter-placeholder-backdrop: rgba(15, 34, 49, 0.48);
+  --salesoftech-heroui-adapter-placeholder-field-shadow: 0 1px 2px rgba(15, 34, 49, 0.08), 0 0 0 1px rgba(15, 34, 49, 0.02);
+  --salesoftech-heroui-adapter-placeholder-surface-shadow: 0 1px 3px rgba(15, 34, 49, 0.08);
+  --salesoftech-heroui-adapter-placeholder-overlay-shadow: 0 10px 30px rgba(15, 34, 49, 0.18), 0 2px 6px rgba(15, 34, 49, 0.1);
+  --salesoftech-heroui-adapter-placeholder-scrollbar-thumb: rgba(54, 59, 68, 0.24);
+}
+
+.salesoftech-heroui-adapter-placeholder__heroui-root[data-salesoftech-heroui-adapter-placeholder-profile='salesoftech'][data-theme='dark'] {
+  color-scheme: dark;
+  --salesoftech-heroui-adapter-placeholder-canvas: #0f2231;
+  --salesoftech-heroui-adapter-placeholder-canvas-secondary: #132837;
+  --salesoftech-heroui-adapter-placeholder-canvas-tertiary: #19303f;
+  --salesoftech-heroui-adapter-placeholder-surface: #152b3a;
+  --salesoftech-heroui-adapter-placeholder-surface-hover: #1b3444;
+  --salesoftech-heroui-adapter-placeholder-surface-secondary: #1b3444;
+  --salesoftech-heroui-adapter-placeholder-surface-tertiary: #223d4d;
+  --salesoftech-heroui-adapter-placeholder-overlay: #183140;
+  --salesoftech-heroui-adapter-placeholder-field: #132837;
+  --salesoftech-heroui-adapter-placeholder-field-hover: #18303f;
+  --salesoftech-heroui-adapter-placeholder-field-focus: #152c3b;
+
+  --salesoftech-heroui-adapter-placeholder-text: #f2f5f7;
+  --salesoftech-heroui-adapter-placeholder-muted: #aeb8c0;
+  --salesoftech-heroui-adapter-placeholder-text-disabled: #74838e;
+  --salesoftech-heroui-adapter-placeholder-text-inverse-background: #f2f5f7;
+  --salesoftech-heroui-adapter-placeholder-link: #77aaf2;
+
+  --salesoftech-heroui-adapter-placeholder-border: #354b5a;
+  --salesoftech-heroui-adapter-placeholder-border-hover: #4a6271;
+  --salesoftech-heroui-adapter-placeholder-border-secondary: #415968;
+  --salesoftech-heroui-adapter-placeholder-border-tertiary: #566d7b;
+  --salesoftech-heroui-adapter-placeholder-separator: #2a414f;
+  --salesoftech-heroui-adapter-placeholder-separator-secondary: #344b59;
+  --salesoftech-heroui-adapter-placeholder-separator-tertiary: #405764;
+  --salesoftech-heroui-adapter-placeholder-focus: #6ca3f2;
+
+  --salesoftech-heroui-adapter-placeholder-neutral: #253e4d;
+  --salesoftech-heroui-adapter-placeholder-neutral-hover: #2e4858;
+  --salesoftech-heroui-adapter-placeholder-neutral-soft: #1b3342;
+  --salesoftech-heroui-adapter-placeholder-neutral-soft-hover: #25404f;
+  --salesoftech-heroui-adapter-placeholder-segment: #294655;
+
+  --salesoftech-heroui-adapter-placeholder-accent: #5d97ea;
+  --salesoftech-heroui-adapter-placeholder-accent-foreground: #ffffff;
+  --salesoftech-heroui-adapter-placeholder-accent-hover: #72a6ee;
+  --salesoftech-heroui-adapter-placeholder-accent-soft: #1d3d62;
+  --salesoftech-heroui-adapter-placeholder-accent-soft-foreground: #9ac2fa;
+  --salesoftech-heroui-adapter-placeholder-accent-soft-hover: #254c78;
+
+  --salesoftech-heroui-adapter-placeholder-success: #58b581;
+  --salesoftech-heroui-adapter-placeholder-success-foreground: #10281d;
+  --salesoftech-heroui-adapter-placeholder-success-hover: #69c18f;
+  --salesoftech-heroui-adapter-placeholder-success-soft: #193e31;
+  --salesoftech-heroui-adapter-placeholder-success-soft-foreground: #83d2a5;
+  --salesoftech-heroui-adapter-placeholder-success-soft-hover: #204d3c;
+
+  --salesoftech-heroui-adapter-placeholder-warning: #dda642;
+  --salesoftech-heroui-adapter-placeholder-warning-foreground: #2d2413;
+  --salesoftech-heroui-adapter-placeholder-warning-hover: #e8b452;
+  --salesoftech-heroui-adapter-placeholder-warning-soft: #48391c;
+  --salesoftech-heroui-adapter-placeholder-warning-soft-foreground: #f0c36c;
+  --salesoftech-heroui-adapter-placeholder-warning-soft-hover: #574522;
+
+  --salesoftech-heroui-adapter-placeholder-error: #e26c6c;
+  --salesoftech-heroui-adapter-placeholder-danger-foreground: #ffffff;
+  --salesoftech-heroui-adapter-placeholder-danger-hover: #ed7c7c;
+  --salesoftech-heroui-adapter-placeholder-danger-soft: #4b292d;
+  --salesoftech-heroui-adapter-placeholder-danger-soft-foreground: #f49a9a;
+  --salesoftech-heroui-adapter-placeholder-danger-soft-hover: #5c3136;
+
+  --salesoftech-heroui-adapter-placeholder-backdrop: rgba(3, 12, 19, 0.68);
+  --salesoftech-heroui-adapter-placeholder-field-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+  --salesoftech-heroui-adapter-placeholder-surface-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --salesoftech-heroui-adapter-placeholder-overlay-shadow: 0 12px 34px rgba(0, 0, 0, 0.46), 0 2px 8px rgba(0, 0, 0, 0.32);
+  --salesoftech-heroui-adapter-placeholder-scrollbar-thumb: rgba(242, 245, 247, 0.22);
+}
+
+/* CRM-профиль плотнее HeroUI default, но сохраняет официальные size contracts. */
+.salesoftech-heroui-adapter-placeholder__heroui-root[data-salesoftech-heroui-adapter-placeholder-profile='salesoftech']
+  :where(.input, .select__trigger, .autocomplete__trigger, .input-group, .search-field__group, .number-field__group, .date-input-group, .color-input-group) {
+  border-radius: var(--salesoftech-heroui-adapter-placeholder-radius-control);
+  min-height: var(--salesoftech-heroui-adapter-placeholder-control-height-md);
+}
+
+.salesoftech-heroui-adapter-placeholder__heroui-root[data-salesoftech-heroui-adapter-placeholder-profile='salesoftech']
+  :where(.search-field__group, .number-field__group, .date-input-group, .color-input-group) {
+  height: var(--salesoftech-heroui-adapter-placeholder-control-height-md);
+}
+
+.salesoftech-heroui-adapter-placeholder__heroui-root[data-salesoftech-heroui-adapter-placeholder-profile='salesoftech']
+  :where(.input, .select__trigger, .autocomplete__trigger, .combo-box__input-group) {
+  height: var(--salesoftech-heroui-adapter-placeholder-control-height-md);
+}
+
+.salesoftech-heroui-adapter-placeholder__heroui-root[data-salesoftech-heroui-adapter-placeholder-profile='salesoftech']
+  .input-group:not(:has([data-slot='input-group-textarea'])) {
+  height: var(--salesoftech-heroui-adapter-placeholder-control-height-md);
+}
+
+/* HeroUI склеивает InputGroup, обнуляя padding поля со стороны Prefix/Suffix.
+ * В default-профиле стык незаметен из-за нулевой границы, но Sales of Tech CRM-like профиль
+ * рисует разделители в 1px. Возвращаем каждому сегменту одинаковые 12px,
+ * сохраняя цельную compound-геометрию без margin/gap. */
+.salesoftech-heroui-adapter-placeholder__heroui-root[data-salesoftech-heroui-adapter-placeholder-profile='salesoftech']
+  .input-group:has([data-slot='input-group-prefix'])
+  .input-group__input {
+  padding-inline-start: calc(var(--spacing) * 3);
+}
+
+.salesoftech-heroui-adapter-placeholder__heroui-root[data-salesoftech-heroui-adapter-placeholder-profile='salesoftech']
+  .input-group:has([data-slot='input-group-suffix'])
+  .input-group__input {
+  padding-inline-end: calc(var(--spacing) * 3);
+}
+
+.salesoftech-heroui-adapter-placeholder__heroui-root[data-salesoftech-heroui-adapter-placeholder-profile='salesoftech'] .textarea {
+  border-radius: var(--salesoftech-heroui-adapter-placeholder-radius-control);
+  min-height: 76px;
+}
+
+.salesoftech-heroui-adapter-placeholder__heroui-root[data-salesoftech-heroui-adapter-placeholder-profile='salesoftech']
+  :where(.button, .toggle-button) {
+  border-radius: var(--salesoftech-heroui-adapter-placeholder-radius-control);
+}
+
+.salesoftech-heroui-adapter-placeholder__heroui-root[data-salesoftech-heroui-adapter-placeholder-profile='salesoftech']
+  :where(.button--sm, .toggle-button--sm) {
+  height: var(--salesoftech-heroui-adapter-placeholder-control-height-sm);
+}
+
+.salesoftech-heroui-adapter-placeholder__heroui-root[data-salesoftech-heroui-adapter-placeholder-profile='salesoftech']
+  :where(.button--md, .toggle-button--md) {
+  height: var(--salesoftech-heroui-adapter-placeholder-control-height-md);
+}
+
+.salesoftech-heroui-adapter-placeholder__heroui-root[data-salesoftech-heroui-adapter-placeholder-profile='salesoftech']
+  :where(.button--lg, .toggle-button--lg) {
+  height: var(--salesoftech-heroui-adapter-placeholder-control-height-lg);
+}
+
+.salesoftech-heroui-adapter-placeholder__heroui-root[data-salesoftech-heroui-adapter-placeholder-profile='salesoftech']
+  :where(.label, [data-slot='label']) {
+  font-size: var(--salesoftech-heroui-adapter-placeholder-font-size-label);
+  line-height: 18px;
+}
+
+.salesoftech-heroui-adapter-placeholder__heroui-root[data-salesoftech-heroui-adapter-placeholder-profile='salesoftech']
+  :where(.description, [data-slot='description'], .error-message) {
+  font-size: var(--salesoftech-heroui-adapter-placeholder-font-size-caption);
+  line-height: 16px;
+}
+
+.salesoftech-heroui-adapter-placeholder__heroui-root[data-salesoftech-heroui-adapter-placeholder-profile='salesoftech']
+  :where(.card, .surface, .accordion, .disclosure-group, .fieldset) {
+  border-radius: var(--salesoftech-heroui-adapter-placeholder-radius-surface);
+}
+
+.salesoftech-heroui-adapter-placeholder__heroui-root[data-salesoftech-heroui-adapter-placeholder-profile='salesoftech']
+  :where(.list-box-item, .menu-item, .tabs__tab) {
+  border-radius: var(--salesoftech-heroui-adapter-placeholder-radius-control);
+}
+
+.salesoftech-heroui-adapter-placeholder__heroui-root[data-salesoftech-heroui-adapter-placeholder-profile='salesoftech']
+  :where(.popover, .select__popover, .autocomplete__popover, .combo-box__popover, .dropdown__popover, .color-picker__popover, .date-picker__popover, .date-range-picker__popover) {
+  border: var(--salesoftech-heroui-adapter-placeholder-border-width) solid var(--salesoftech-heroui-adapter-placeholder-border);
+  border-radius: var(--salesoftech-heroui-adapter-placeholder-radius-surface);
+}
+
+.salesoftech-heroui-adapter-placeholder__heroui-root[data-salesoftech-heroui-adapter-placeholder-profile='salesoftech']
+  :where(.tooltip, .toast) {
+  border-radius: var(--salesoftech-heroui-adapter-placeholder-radius-control);
+}
+
+.salesoftech-heroui-adapter-placeholder__heroui-root[data-salesoftech-heroui-adapter-placeholder-profile='salesoftech']
+  :where(.modal__dialog, .drawer__dialog, .alert-dialog__dialog) {
+  border: var(--salesoftech-heroui-adapter-placeholder-border-width) solid var(--salesoftech-heroui-adapter-placeholder-border);
+  border-radius: 8px;
+}
